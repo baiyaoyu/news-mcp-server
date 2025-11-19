@@ -1,0 +1,29 @@
+[project]
+name = "news-mcp-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.14.2",
+    "dotenv>=0.9.9",
+    "fastmcp>=2.8.0",
+    "httpx[http2]>=0.28.1",
+    "lxml>=6.0.2",
+    "mcp>=1.9.2",
+    "pydantic==2.11.3",
+]
+
+[build-system]
+requires = [ "hatchling",]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/news_mcp_server"]
+
+[tool.hatch.build]
+packages = ["src/news_mcp_server"]
+
+[project.scripts]
+news-mcp-server = "news_mcp_server:main"
+
